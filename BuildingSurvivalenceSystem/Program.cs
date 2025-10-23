@@ -335,3 +335,71 @@
     }
 
 }
+
+
+namespace GenericBubbleSort
+{
+    class Program
+    {
+        public static void Main(string[] args)
+        {
+            //object[] arr = new object[] {2,1,4,3};
+
+            Employee[] arr = new Employee[] {
+                new Employee{Id = 1, Name = "John" },
+                new Employee{Id = 2, Name = "Bob" },
+                new Employee{Id = 3, Name = "Greg" },
+                new Employee{Id = 4, Name = "Tom" },
+            };
+
+            SortArray<Employee> sortArray = new SortArray<Employee>();
+
+            sortArray.BubbleSort(arr);
+
+            foreach (var obj in arr)
+            {
+                Console.WriteLine(obj);
+            }
+
+            Console.ReadKey();
+        }
+    }
+
+    public class Employee : IComparable<Employee>
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+
+        public int CompareTo(Employee? obj)
+        {
+            return this.Id.CompareTo(obj.Id);
+        }
+
+        public override string ToString()
+        {
+            return $"{Id} {Name}";
+        }
+    }
+
+    public class SortArray<T> where T : IComparable<T>
+    {
+        public void BubbleSort(T[] arr)
+        {
+            int n = arr.Length;
+
+            for (int i = 0; i < n - 1; i++)
+                for (int j = 0; j < n - i - 1; j++)
+                    if (arr[j].CompareTo(arr[j + 1]) > 0)
+                    {
+                        Swap(arr, j);
+                    }
+        }
+
+        private void Swap(T[] arr, int i)
+        {
+            T temp = arr[i];
+            arr[i] = arr[i + 1];
+            arr[i + 1] = temp;
+        }
+    }
+}
